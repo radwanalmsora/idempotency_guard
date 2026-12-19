@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="t d">
+  <title id="t">idempotency_guard</title>
+  <desc id="d">A shield with a key and check mark next to the gem name: retried requests are safe.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#022c22"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+  <rect width="900" height="280" rx="18" fill="url(#bg)"/>
+
+  <!-- incoming retried requests -->
+  <g class="m" font-size="12" fill="#a7f3d0">
+    <rect x="28" y="62" width="104" height="30" rx="8" fill="#064e3b" stroke="#34d399"/>
+    <text x="80" y="82" text-anchor="middle">POST pay-1</text>
+    <rect x="28" y="124" width="104" height="30" rx="8" fill="#064e3b" stroke="#34d399"/>
+    <text x="80" y="144" text-anchor="middle">POST pay-1</text>
+    <rect x="28" y="186" width="104" height="30" rx="8" fill="#064e3b" stroke="#34d399"/>
+    <text x="80" y="206" text-anchor="middle">POST pay-1</text>
+  </g>
+  <g stroke="#34d399" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M138 77 L186 120"/><path d="M138 139 H186"/><path d="M138 201 L186 158"/>
+  </g>
+
+  <!-- shield -->
+  <path d="M255 40 L325 62 V138 C325 186 295 218 255 238 C215 218 185 186 185 138 V62 Z" fill="url(#sh)" stroke="#a7f3d0" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="237" cy="118" r="17" fill="none" stroke="#022c22" stroke-width="8"/>
+  <path d="M252 126 L290 160 M276 148 l-9 9 M286 157 l-9 9" fill="none" stroke="#022c22" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- text -->
+  <text x="365" y="118" font-size="46" font-weight="800" fill="#ffffff" class="m">idempotency_guard</text>
+  <text x="367" y="158" font-size="20" fill="#a7f3d0">Retried API requests run once. Replays are free.</text>
+
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="367" y="188" width="150" height="36" rx="18" fill="#064e3b" stroke="#34d399"/>
+    <text x="442" y="211" fill="#d1fae5">Rack middleware</text>
+    <rect x="529" y="188" width="172" height="36" rx="18" fill="#064e3b" stroke="#34d399"/>
+    <text x="615" y="211" fill="#d1fae5">Zero dependencies</text>
+    <rect x="713" y="188" width="150" height="36" rx="18" fill="#064e3b" stroke="#34d399"/>
+    <text x="788" y="211" fill="#d1fae5">Stripe-style keys</text>
+  </g>
+</svg>

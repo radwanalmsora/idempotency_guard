@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t d">
+  <title id="t">What happens to a request with an Idempotency-Key</title>
+  <desc id="d">The store is asked to claim the key. A new key runs the endpoint and saves the response. A finished key replays the saved response. A running key answers 409. A key used with a different request answers 422.</desc>
+  <style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e5e7eb}.m{font-family:ui-monospace,Menlo,Consolas,monospace}.h{font-weight:700;font-size:17px}.s{font-size:13.5px;fill:#9ca3af}</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9ca3af"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>
+    <marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="800" height="400" rx="18" fill="#0d1117"/>
+
+  <rect x="24" y="150" width="170" height="100" rx="14" fill="#161b22" stroke="#6366f1" stroke-width="2"/>
+  <text x="109" y="186" text-anchor="middle" class="h">POST request</text>
+  <text x="109" y="208" text-anchor="middle" class="s m">Idempotency-Key:</text>
+  <text x="109" y="226" text-anchor="middle" class="s m">pay-1</text>
+  <path d="M194 200 H236" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <rect x="240" y="150" width="170" height="100" rx="14" fill="#161b22" stroke="#f59e0b" stroke-width="2"/>
+  <text x="325" y="184" text-anchor="middle" class="h">store.claim</text>
+  <text x="325" y="206" text-anchor="middle" class="s">looks the key up and</text>
+  <text x="325" y="224" text-anchor="middle" class="s">locks it atomically</text>
+
+  <path d="M410 185 C440 150 440 75 470 70" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#g)"/>
+  <path d="M410 195 C440 190 440 160 470 160" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#g)"/>
+  <path d="M410 205 C440 210 440 250 470 250" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#y)"/>
+  <path d="M410 215 C440 250 440 325 470 330" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#r)"/>
+
+  <rect x="474" y="30" width="302" height="80" rx="14" fill="#052e1f" stroke="#34d399" stroke-width="2"/>
+  <text x="492" y="56" class="h" style="fill:#34d399">New key</text>
+  <text x="492" y="78" class="s">Run the endpoint, then save</text>
+  <text x="492" y="96" class="s">the response for later retries</text>
+
+  <rect x="474" y="120" width="302" height="80" rx="14" fill="#052e1f" stroke="#34d399" stroke-width="2"/>
+  <text x="492" y="146" class="h" style="fill:#34d399">Finished before</text>
+  <text x="492" y="168" class="s">Return the saved response with</text>
+  <text x="492" y="186" class="s m">idempotent-replayed: true</text>
+
+  <rect x="474" y="210" width="302" height="80" rx="14" fill="#2b2008" stroke="#fbbf24" stroke-width="2"/>
+  <text x="492" y="236" class="h" style="fill:#fbbf24">Still running</text>
+  <text x="492" y="258" class="s">409 Conflict with retry-after: 1,</text>
+  <text x="492" y="276" class="s">the endpoint is never run twice</text>
+
+  <rect x="474" y="300" width="302" height="80" rx="14" fill="#2d1111" stroke="#f87171" stroke-width="2"/>
+  <text x="492" y="326" class="h" style="fill:#f87171">Same key, different request</text>
+  <text x="492" y="348" class="s">422 Unprocessable: the method, path,</text>
+  <text x="492" y="366" class="s">query or body does not match</text>
+</svg>

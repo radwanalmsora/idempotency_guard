@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="t d">
+  <title id="t">A retry after a lost response</title>
+  <desc id="d">The client sends a payment, the endpoint charges the card, but the response is lost. The client retries with the same key and the guard replays the saved response without charging again.</desc>
+  <style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e5e7eb}.m{font-family:ui-monospace,Menlo,Consolas,monospace}.h{font-weight:700;font-size:16px}.s{font-size:13px;fill:#9ca3af}</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9ca3af"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="800" height="470" rx="18" fill="#0d1117"/>
+
+  <!-- participants -->
+  <g class="h" text-anchor="middle">
+    <rect x="50" y="22" width="150" height="38" rx="10" fill="#161b22" stroke="#6366f1" stroke-width="2"/><text x="125" y="47">Client</text>
+    <rect x="325" y="22" width="150" height="38" rx="10" fill="#161b22" stroke="#34d399" stroke-width="2"/><text x="400" y="47">Guard</text>
+    <rect x="600" y="22" width="150" height="38" rx="10" fill="#161b22" stroke="#f59e0b" stroke-width="2"/><text x="675" y="47">Your endpoint</text>
+  </g>
+  <g stroke="#30363d" stroke-width="2" stroke-dasharray="5 6">
+    <path d="M125 60 V450"/><path d="M400 60 V450"/><path d="M675 60 V450"/>
+  </g>
+
+  <!-- 1 -->
+  <path d="M125 100 H392" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="262" y="92" text-anchor="middle" class="s m">POST /payments  key: pay-1</text>
+  <!-- 2 -->
+  <path d="M400 140 H667" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="535" y="132" text-anchor="middle" class="s">new key: run it</text>
+  <rect x="610" y="150" width="130" height="30" rx="8" fill="#052e1f" stroke="#34d399"/>
+  <text x="675" y="170" text-anchor="middle" class="s" style="fill:#34d399;font-weight:700">card charged once</text>
+  <!-- 3 -->
+  <path d="M667 205 H408" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="535" y="197" text-anchor="middle" class="s">201 Created</text>
+  <rect x="330" y="215" width="140" height="28" rx="8" fill="#161b22" stroke="#34d399"/>
+  <text x="400" y="234" text-anchor="middle" class="s">response saved</text>
+  <!-- 4 lost -->
+  <path d="M392 262 H215" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="300" y="254" text-anchor="middle" class="s" style="fill:#f87171">201 lost on the network</text>
+  <path d="M188 253 l14 14 M202 253 l-14 14" stroke="#f87171" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="125" y="300" text-anchor="middle" class="s">no answer, so the client retries</text>
+
+  <!-- 5 -->
+  <path d="M125 335 H392" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="262" y="327" text-anchor="middle" class="s m">POST /payments  key: pay-1</text>
+  <rect x="330" y="350" width="140" height="28" rx="8" fill="#161b22" stroke="#34d399"/>
+  <text x="400" y="369" text-anchor="middle" class="s">same key and request</text>
+  <!-- 6 -->
+  <path d="M392 405 H133" stroke="#34d399" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="262" y="397" text-anchor="middle" class="s" style="fill:#34d399">201 (replayed, endpoint not called)</text>
+  <text x="400" y="440" text-anchor="middle" class="s">The customer is charged exactly once.</text>
+</svg>

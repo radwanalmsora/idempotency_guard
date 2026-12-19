@@ -1,1 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="t d">
+  <title id="t">Two requests with the same key at the same time</title>
+  <desc id="d">Request A claims the key and runs. Request B arrives while A is running and gets 409. After A finishes and its response is saved, B retries and receives the replay.</desc>
+  <style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e5e7eb}.m{font-family:ui-monospace,Menlo,Consolas,monospace}.h{font-weight:700;font-size:15px}.s{font-size:13px;fill:#9ca3af}</style>
+  <rect width="800" height="330" rx="18" fill="#0d1117"/>
+  <text x="30" y="36" style="font-size:18px;font-weight:700">Same key, overlapping requests</text>
 
+  <!-- time axis -->
+  <path d="M170 292 H770" stroke="#30363d" stroke-width="2"/>
+  <text x="770" y="314" text-anchor="end" class="s">time →</text>
+
+  <!-- lane labels -->
+  <text x="30" y="98" class="h">Request A</text><text x="30" y="116" class="s">first to arrive</text>
+  <text x="30" y="178" class="h">Request B</text><text x="30" y="196" class="s">arrives too early</text>
+  <text x="30" y="258" class="h">Store entry</text><text x="30" y="276" class="s m">v1:scope:pay-1</text>
+
+  <!-- A -->
+  <rect x="180" y="82" width="300" height="38" rx="10" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
+  <text x="330" y="106" text-anchor="middle" class="s" style="fill:#c7d2fe">claim, then endpoint is running</text>
+  <rect x="484" y="82" width="86" height="38" rx="10" fill="#052e1f" stroke="#34d399" stroke-width="2"/>
+  <text x="527" y="106" text-anchor="middle" class="s" style="fill:#34d399">201 sent</text>
+
+  <!-- B -->
+  <rect x="270" y="162" width="100" height="38" rx="10" fill="#2b2008" stroke="#fbbf24" stroke-width="2"/>
+  <text x="320" y="186" text-anchor="middle" class="s" style="fill:#fbbf24">409 + retry</text>
+  <rect x="600" y="162" width="160" height="38" rx="10" fill="#052e1f" stroke="#34d399" stroke-width="2"/>
+  <text x="680" y="186" text-anchor="middle" class="s" style="fill:#34d399">retry: 201 replayed</text>
+  <path d="M372 181 C 460 215, 540 215, 596 184" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- store -->
+  <rect x="180" y="242" width="300" height="34" rx="10" fill="#2b2008" stroke="#fbbf24" stroke-width="2"/>
+  <text x="330" y="264" text-anchor="middle" class="s" style="fill:#fbbf24">processing (locked)</text>
+  <rect x="484" y="242" width="286" height="34" rx="10" fill="#052e1f" stroke="#34d399" stroke-width="2"/>
+  <text x="627" y="264" text-anchor="middle" class="s" style="fill:#34d399">completed: response saved until ttl</text>
+
+  <path d="M482 70 V292" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="482" y="62" text-anchor="middle" class="s" style="fill:#34d399">response saved</text>
+</svg>
