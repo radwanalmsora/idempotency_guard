@@ -1,0 +1,26 @@
+name: Ruby Gem
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Configure RubyGems credentials
+        uses: rubygems/configure-rubygems-credentials@main
+        with:
+          owner: "258661" # your RubyGems account id, needed for the very first publish only
+      - name: Build
+        run: gem build idempotency_guard.gemspec
+      - name: Push
+        run: gem push idempotency_guard-*.gem
